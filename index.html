@@ -1,513 +1,118 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OBJECTRA — Atelier Business Suite</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171714">
+<title>OBJECTRA | Business Suite</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root{
-  --bg:#f6f5f2;
-  --white:#fff;
-  --ink:#171717;
-  --muted:#898983;
-  --line:#eae9e5;
-  --black:#151515;
-  --gold:#b69a69;
-  --green:#47765b;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:'DM Sans',sans-serif;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:235px;background:#171717;color:#fff;
-  padding:28px 17px;flex-shrink:0;
-  display:flex;flex-direction:column;
-}
-.brand{padding:4px 12px 35px}
-.brand h1{
-  font-family:Manrope,sans-serif;font-size:23px;
-  letter-spacing:5px;margin:0;font-weight:800;
-}
-.brand p{font-size:9px;letter-spacing:2px;color:#999;margin-top:8px}
-.nav-label{font-size:10px;color:#777;letter-spacing:2px;padding:12px}
-.nav button{
-  display:flex;align-items:center;gap:12px;width:100%;
-  border:0;background:transparent;color:#aaa;
-  padding:13px 12px;text-align:left;border-radius:7px;
-  font-size:13px;margin-bottom:4px;
-}
-.nav button.active,.nav button:hover{
-  color:white;background:#292929;
-}
-.nav-icon{width:20px;font-size:16px;text-align:center}
-.sidebar-bottom{
-  margin-top:auto;padding:15px 12px;
-  border-top:1px solid #333;color:#aaa;font-size:11px;
-  line-height:1.8;
-}
-.sidebar-bottom strong{color:#fff;letter-spacing:2px}
-.main{flex:1;min-width:0}
-.topbar{
-  height:72px;background:#fff;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 35px;
-}
-.topbar small{color:var(--muted);font-size:11px}
-.topbar strong{font-size:12px;letter-spacing:1px}
-.profile{
-  width:35px;height:35px;border-radius:50%;background:#e9e5dc;
-  display:grid;place-items:center;font-weight:700;font-size:12px;
-}
-.content{padding:32px 35px;max-width:1400px;margin:auto}
-.heading{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;margin-bottom:25px;
-}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
-h2{font-family:Manrope,sans-serif;font-size:25px;margin:7px 0}
-.sub{font-size:12px;color:var(--muted)}
-.primary{
-  border:0;background:var(--black);color:#fff;
-  padding:13px 18px;border-radius:5px;font-size:12px;
-  font-weight:600;letter-spacing:.3px;
-}
-.primary:hover{background:#393939}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:15px;margin-bottom:22px;
-}
-.stat{
-  background:#fff;border:1px solid var(--line);
-  padding:20px;border-radius:8px;
-}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-label{font-size:11px;color:var(--muted)}
-.stat-icon{font-size:17px;color:var(--gold)}
-.stat-value{
-  font-family:Manrope,sans-serif;font-size:27px;
-  font-weight:700;margin:16px 0 6px;
-}
-.stat-foot{font-size:10px;color:#999}
-.grid-main{
-  display:grid;grid-template-columns:1.7fr 1fr;gap:17px;
-  margin-bottom:20px;
-}
-.panel{
-  background:#fff;border:1px solid var(--line);
-  border-radius:8px;padding:21px;min-width:0;
-}
-.panel-head{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:20px;
-}
-.panel-head h3{font-family:Manrope;font-size:14px;margin:0}
-.panel-head span{font-size:10px;color:var(--muted)}
-.bars{
-  height:155px;display:flex;align-items:end;
-  justify-content:space-around;gap:12px;
-  border-bottom:1px solid var(--line);padding:0 5px;
-}
-.bar-wrap{height:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:end;gap:8px;flex:1}
-.bar{
-  width:55%;max-width:35px;background:#ded8ca;
-  border-radius:3px 3px 0 0;min-height:3px;
-}
-.bar.current{background:#222}
-.bar-wrap small{font-size:9px;color:#999;padding-bottom:7px}
-.chart-note{font-size:10px;color:#999;margin-top:12px}
-.activity{display:flex;flex-direction:column;gap:18px}
-.activity-row{display:flex;gap:11px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.activity-row div{flex:1}
-.activity-row strong{font-size:11px;display:block}
-.activity-row small{font-size:10px;color:#999}
-.activity-row time{font-size:9px;color:#aaa}
-.orders-panel{margin-top:18px}
-.toolbar{
-  display:flex;justify-content:space-between;gap:12px;
-  margin-bottom:18px;flex-wrap:wrap;
-}
-.search{
-  flex:1;min-width:170px;max-width:300px;
-  padding:11px 13px;border:1px solid var(--line);
-  border-radius:5px;background:#fafafa;font-size:11px;
-}
-.filter{
-  padding:10px;border:1px solid var(--line);
-  background:#fff;border-radius:5px;font-size:11px;
-}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:690px}
-th{
-  text-align:left;color:#999;font-size:9px;
-  letter-spacing:1px;padding:13px 10px;
-  border-bottom:1px solid var(--line);
-}
-td{font-size:11px;padding:15px 10px;border-bottom:1px solid #f1f0ed}
-.order-id{font-weight:700}
-.customer-name{font-weight:600}
-.customer-phone{color:#999;font-size:10px;margin-top:4px}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;
-  font-size:9px;background:#f0efec;color:#555}
-.paid{background:#e9f2eb;color:#47765b}
-.pending{background:#f8eee0;color:#9b743d}
-.shipped{background:#e9eff5;color:#54738d}
-.cancelled{background:#f7e9e8;color:#a35c55}
-.action{
-  background:#f1f0ed;border:0;border-radius:4px;
-  padding:7px 9px;font-size:10px;
-}
-.empty{text-align:center;color:#999;padding:35px}
-.view{display:none}
-.view.active{display:block}
-.modal-bg{
-  position:fixed;inset:0;background:#0008;z-index:5;
-  display:none;align-items:center;justify-content:center;padding:15px;
-}
-.modal-bg.show{display:flex}
-.modal{
-  width:100%;max-width:470px;background:white;
-  padding:25px;border-radius:9px;max-height:90vh;overflow:auto;
-}
-.modal h3{font-family:Manrope;margin:0 0 20px}
-.field{margin-bottom:13px}
-.field label{font-size:10px;color:#777;display:block;margin-bottom:6px}
-.field input,.field select{
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:5px;background:#fafafa;font-size:12px;
-}
-.modal-actions{display:flex;gap:10px;margin-top:20px}
-.modal-actions button{flex:1}
-.secondary{background:#eee;color:#222;border:0;border-radius:5px;padding:12px}
-.footer{text-align:center;color:#aaa;font-size:10px;padding:28px}
-.menu-mobile{display:none;background:transparent;border:0;font-size:21px}
-@media(max-width:850px){
- .sidebar{width:190px}
- .content{padding:25px 18px}
- .topbar{padding:0 18px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid-main{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .sidebar{
-  position:fixed;z-index:4;left:-240px;top:0;bottom:0;
-  transition:.25s;width:230px;
- }
- .sidebar.open{left:0}
- .menu-mobile{display:block}
- .topbar{height:60px}
- .content{padding:23px 13px}
- .heading{align-items:flex-start}
- .heading h2{font-size:21px}
- .primary{padding:12px;font-size:10px}
- .stat{padding:14px}
- .stat-value{font-size:22px}
- .panel{padding:15px}
-}
+:root{--bg:#f5f4f0;--paper:#fff;--ink:#20201d;--muted:#85857d;--line:#e9e8e2;--dark:#191a17;--gold:#ad9161;--green:#47765b;--red:#a74f48;--blue:#54718e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:235px;background:var(--dark);color:#fff;padding:26px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{font:800 23px Manrope,sans-serif;letter-spacing:4px;padding:5px 12px}.brand-sub{font-size:9px;letter-spacing:2px;color:#999;padding:7px 13px 32px}.nav-label{font-size:9px;letter-spacing:2px;color:#777;padding:12px}.nav button{width:100%;border:0;background:none;color:#aaa;text-align:left;padding:13px 12px;border-radius:6px;margin:3px 0;font-size:12px}.nav button.active,.nav button:hover{background:#30312a;color:#fff}.nav button b{display:inline-block;width:27px;color:#b6a27b;font-weight:500}.sidefoot{margin-top:auto;border-top:1px solid #333;padding:18px 12px;color:#888;font-size:10px;line-height:1.8}.main{margin-left:235px;width:calc(100% - 235px);min-width:0}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);padding:0 34px;display:flex;align-items:center;justify-content:space-between}.topbar strong{font-size:11px;letter-spacing:1px}.topbar small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.avatar{width:34px;height:34px;border-radius:50%;background:#e9e4d9;display:grid;place-items:center;font-weight:700}.content{max-width:1400px;margin:auto;padding:30px 34px}.view{display:none}.view.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:23px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}.heading h1{font:600 26px Manrope;margin:7px 0}.muted{color:var(--muted);font-size:11px}.btn{border:0;border-radius:4px;background:var(--dark);color:white;padding:11px 15px;font-size:11px}.btn:hover{background:#383932}.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#f7e9e7;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:6px}.stat{padding:18px}.stat label{color:var(--muted);font-size:10px;letter-spacing:.4px}.stat strong{display:block;font:700 25px Manrope;margin:13px 0 5px}.stat small{color:#999;font-size:9px}.panel{padding:19px;margin-bottom:17px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panelhead h2{font:600 15px Manrope;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.fieldctl{padding:10px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:11px;min-width:120px}.search{flex:1;min-width:160px;max-width:300px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th{text-align:left;padding:12px 10px;background:#faf9f6;color:#888;font-size:9px;letter-spacing:1px;font-weight:600}td{padding:13px 10px;border-bottom:1px solid #f0efe9;font-size:11px;vertical-align:middle}.name{font-weight:700}.subline{font-size:9px;color:#999;margin-top:4px}.pill{display:inline-block;border-radius:20px;padding:5px 9px;background:#f0efeb;font-size:9px}.pill.paid,.pill.delivered,.pill.active{background:#eaf2eb;color:var(--green)}.pill.pending,.pill.processing,.pill.new{background:#f7f0df;color:#98783d}.pill.shipped{background:#e9eff6;color:var(--blue)}.pill.cancelled{background:#f8e9e7;color:var(--red)}.empty{text-align:center;padding:30px;color:#999}.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.bars{height:145px;display:flex;align-items:end;justify-content:space-around;gap:8px;border-bottom:1px solid var(--line)}.barcol{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;flex:1}.bar{width:55%;max-width:32px;background:#d9d1c2;border-radius:3px 3px 0 0;min-height:3px}.bar.today{background:#24251f}.barcol small{font-size:9px;color:#999;padding-bottom:7px}.activity{display:grid;gap:14px}.activityrow{display:flex;gap:10px;align-items:center}.activityrow i{width:7px;height:7px;border-radius:50%;background:var(--gold)}.activityrow div{flex:1}.activityrow b{font-size:11px;display:block}.activityrow small{font-size:9px;color:#999}.modalback{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:14px}.modalback.open{display:flex}.modal{background:white;border-radius:7px;padding:23px;width:100%;max-width:560px;max-height:92vh;overflow:auto}.modal h2{font:600 19px Manrope;margin:6px 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:10px;color:#777;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:11px}.field.full{grid-column:1/-1}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.note{font-size:10px;color:#999;line-height:1.5}.footer{text-align:center;color:#aaa;font-size:9px;letter-spacing:1px;padding:20px}.mobilemenu{display:none;border:0;background:none;font-size:20px}
+@media(max-width:900px){.sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px)}.content{padding:24px 18px}.topbar{padding:0 18px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:620px){.sidebar{left:-240px;width:230px;transition:left .2s}.sidebar.open{left:0}.main{margin-left:0;width:100%}.mobilemenu{display:inline-block}.topbar{height:59px;padding:0 13px}.content{padding:20px 12px}.heading h1{font-size:21px}.heading{align-items:flex-start}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
-
-<div class="layout">
+<div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <h1>OBJECTRA</h1>
-    <p>ATELIER BUSINESS SUITE</p>
-  </div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
-    <button data-view="orders"><span class="nav-icon">▤</span> Orders</button>
-    <button data-view="customers"><span class="nav-icon">♙</span> Customers</button>
-    <button data-view="products"><span class="nav-icon">◇</span> Products</button>
-    <button data-view="finance"><span class="nav-icon">₹</span> Finance</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <strong>OBJECTRA</strong><br>
-    Design. Detail. Distinction.<br>
-    <span>Business Management · 2026</span>
-  </div>
+ <div class="brand">OBJECTRA</div><div class="brand-sub">ATELIER BUSINESS SUITE</div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-view="overview"><b>◫</b> Overview</button>
+  <button data-view="orders"><b>▤</b> Orders</button>
+  <button data-view="customers"><b>♙</b> Customers</button>
+  <button data-view="products"><b>◇</b> Products & Stock</button>
+  <button data-view="finance"><b>₹</b> Finance</button>
+  <button data-view="backup"><b>⇧</b> Backup & Settings</button>
+ </nav>
+ <div class="sidefoot"><b style="color:white;letter-spacing:2px">OBJECTRA</b><br>Design. Detail. Distinction.<br>Business workspace</div>
 </aside>
-
 <div class="main">
-<header class="topbar">
-  <div style="display:flex;align-items:center;gap:15px">
-    <button class="menu-mobile" id="menu">☰</button>
-    <div>
-      <strong>BUSINESS MANAGEMENT</strong><br>
-      <small>Control your business operations</small>
-    </div>
-  </div>
-  <div class="profile">OB</div>
-</header>
-
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" id="menu">☰</button><div><strong>BUSINESS MANAGEMENT</strong><small>OBJECTRA operations workspace</small></div></div><div class="avatar">OB</div></header>
 <main class="content">
-
 <section class="view active" id="overview">
-  <div class="heading">
-    <div>
-      <div class="eyebrow">OVERVIEW / 01</div>
-      <h2>Good business starts with clarity.</h2>
-      <div class="sub">Welcome to your OBJECTRA workspace.</div>
-    </div>
-    <button class="primary" onclick="openModal()">+ NEW ORDER</button>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-top"><span class="stat-label">TOTAL ORDERS</span><span class="stat-icon">▤</span></div>
-      <div class="stat-value" id="total">0</div>
-      <div class="stat-foot">All recorded orders</div>
-    </div>
-    <div class="stat">
-      <div class="stat-top"><span class="stat-label">COLLECTED REVENUE</span><span class="stat-icon">₹</span></div>
-      <div class="stat-value" id="revenue">₹0</div>
-      <div class="stat-foot">Payments marked as paid</div>
-    </div>
-    <div class="stat">
-      <div class="stat-top"><span class="stat-label">PENDING ORDERS</span><span class="stat-icon">◷</span></div>
-      <div class="stat-value" id="pending">0</div>
-      <div class="stat-foot">Awaiting completion</div>
-    </div>
-    <div class="stat">
-      <div class="stat-top"><span class="stat-label">TOTAL CUSTOMERS</span><span class="stat-icon">♙</span></div>
-      <div class="stat-value" id="customersCount">0</div>
-      <div class="stat-foot">Unique customers</div>
-    </div>
-  </div>
-
-  <div class="grid-main">
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Order Activity</h3><span>Last 7 days</span>
-      </div>
-      <div class="bars" id="chart"></div>
-      <div class="chart-note">Order volume based on recorded order dates.</div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Recent Activity</h3><span>Latest</span></div>
-      <div class="activity" id="activity">
-        <div class="empty">No activity recorded yet.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <h3>Recent Orders</h3>
-      <button class="action" onclick="showView('orders')">View all →</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>PRODUCT</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
-        <tbody id="recent"></tbody>
-      </table>
-    </div>
-  </div>
+ <div class="heading"><div><div class="eyebrow">WORKSPACE / 01</div><h1>Business overview</h1><div class="muted">A clear view of your business performance.</div></div><button class="btn" data-action="new-order">＋ NEW ORDER</button></div>
+ <div class="stats">
+  <div class="stat"><label>TOTAL ORDERS</label><strong id="sOrders">0</strong><small>All recorded orders</small></div>
+  <div class="stat"><label>COLLECTED REVENUE</label><strong id="sRevenue">₹0</strong><small>Paid orders, excluding cancelled</small></div>
+  <div class="stat"><label>OPEN ORDERS</label><strong id="sOpen">0</strong><small>Awaiting completion</small></div>
+  <div class="stat"><label>CUSTOMERS</label><strong id="sCustomers">0</strong><small>Unique customers</small></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead"><h2>Order activity</h2><span class="muted">Last 7 days</span></div><div class="bars" id="chart"></div></div>
+  <div class="panel"><div class="panelhead"><h2>Recent activity</h2></div><div class="activity" id="activity"></div></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h2>Recent orders</h2><button class="btn light" data-go="orders">View all →</button></div><div class="tablewrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>PRODUCT</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
 </section>
-
 <section class="view" id="orders">
-  <div class="heading">
-    <div><div class="eyebrow">MANAGEMENT / 02</div><h2>Orders</h2><div class="sub">Manage every customer order.</div></div>
-    <button class="primary" onclick="openModal()">+ NEW ORDER</button>
-  </div>
-  <div class="panel orders-panel">
-    <div class="toolbar">
-      <input class="search" id="search" placeholder="Search customer or order ID...">
-      <select class="filter" id="filter">
-        <option value="All">All statuses</option>
-        <option>New</option><option>Processing</option>
-        <option>Shipped</option><option>Delivered</option><option>Cancelled</option>
-      </select>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>PRODUCT</th><th>AMOUNT</th><th>PAYMENT</th><th>STATUS</th><th>ACTION</th></tr></thead>
-        <tbody id="allOrders"></tbody>
-      </table>
-    </div>
-  </div>
+ <div class="heading"><div><div class="eyebrow">OPERATIONS / 02</div><h1>Orders</h1><div class="muted">Create, update and track customer orders.</div></div><button class="btn" data-action="new-order">＋ NEW ORDER</button></div>
+ <div class="panel"><div class="panelhead"><h2>Order register</h2><div class="toolbar"><input class="fieldctl search" id="orderSearch" placeholder="Search ID, name, phone..."><select class="fieldctl" id="orderFilter"><option>All statuses</option><option>New</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div></div><div class="tablewrap"><table><thead><tr><th>ORDER / DATE</th><th>CUSTOMER</th><th>PRODUCT</th><th>AMOUNT</th><th>PAYMENT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
 </section>
-
 <section class="view" id="customers">
-  <div class="heading"><div><div class="eyebrow">RELATIONSHIPS / 03</div><h2>Customers</h2><div class="sub">Your customer directory.</div></div></div>
-  <div class="panel">
-    <div class="panel-head"><h3>Customer Directory</h3><span id="customerTotal">0 customers</span></div>
-    <div class="table-wrap">
-      <table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>ORDERS</th><th>TOTAL PURCHASES</th></tr></thead><tbody id="customerRows"></tbody></table>
-    </div>
-  </div>
+ <div class="heading"><div><div class="eyebrow">RELATIONSHIPS / 03</div><h1>Customers</h1><div class="muted">Customer records generated from your orders.</div></div></div>
+ <div class="panel"><div class="panelhead"><h2>Customer directory</h2><span class="muted" id="customerCount">0 customers</span></div><div class="tablewrap"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>ORDERS</th><th>ORDER VALUE</th><th>LAST ORDER</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
 </section>
-
 <section class="view" id="products">
-  <div class="heading"><div><div class="eyebrow">CATALOGUE / 04</div><h2>Products</h2><div class="sub">Your product categories.</div></div></div>
-  <div class="stats">
-    <div class="stat"><div class="stat-label">CUSTOM CLOCK</div><div class="stat-value">01</div><div class="stat-foot">Personalised timepieces</div></div>
-    <div class="stat"><div class="stat-label">FRAMED POSTER</div><div class="stat-value">02</div><div class="stat-foot">Premium wall art</div></div>
-    <div class="stat"><div class="stat-label">WALL DECOR</div><div class="stat-value">03</div><div class="stat-foot">Decorative objects</div></div>
-    <div class="stat"><div class="stat-label">WOODEN CLOCK</div><div class="stat-value">04</div><div class="stat-foot">Wooden timepieces</div></div>
-  </div>
-  <div class="panel"><h3>Product catalogue</h3><p class="sub">These are starter categories. Inventory tracking will be added in the next development phase.</p></div>
+ <div class="heading"><div><div class="eyebrow">CATALOGUE / 04</div><h1>Products & stock</h1><div class="muted">Maintain your product list, stock and costs.</div></div><button class="btn" data-action="new-product">＋ ADD PRODUCT</button></div>
+ <div class="panel"><div class="panelhead"><h2>Product catalogue</h2><span class="muted" id="productCount">0 products</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELLING PRICE</th><th>UNIT COST</th><th>STOCK</th><th>STOCK VALUE</th><th>ACTIONS</th></tr></thead><tbody id="productRows"></tbody></table></div><p class="note">Stock is a manual estimate. Creating an order does not automatically deduct stock in this offline version.</p></div>
 </section>
-
 <section class="view" id="finance">
-  <div class="heading"><div><div class="eyebrow">PERFORMANCE / 05</div><h2>Finance</h2><div class="sub">Understand your business numbers.</div></div></div>
-  <div class="stats">
-    <div class="stat"><div class="stat-label">COLLECTED REVENUE</div><div class="stat-value" id="financeRevenue">₹0</div></div>
-    <div class="stat"><div class="stat-label">UNPAID VALUE</div><div class="stat-value" id="unpaid">₹0</div></div>
-    <div class="stat"><div class="stat-label">TOTAL SALES VALUE</div><div class="stat-value" id="sales">₹0</div></div>
-    <div class="stat"><div class="stat-label">ORDERS</div><div class="stat-value" id="financeOrders">0</div></div>
-  </div>
-  <div class="panel"><h3>Financial overview</h3><p class="sub">Revenue is calculated from orders marked Paid. Unpaid value includes Pending and COD orders. This is not net profit.</p></div>
+ <div class="heading"><div><div class="eyebrow">PERFORMANCE / 05</div><h1>Finance</h1><div class="muted">Track sales, expenses and estimated profit.</div></div><button class="btn" data-action="new-expense">＋ ADD EXPENSE</button></div>
+ <div class="stats">
+  <div class="stat"><label>COLLECTED REVENUE</label><strong id="fRevenue">₹0</strong><small>Paid orders</small></div>
+  <div class="stat"><label>UNPAID ORDER VALUE</label><strong id="fUnpaid">₹0</strong><small>Pending and COD</small></div>
+  <div class="stat"><label>RECORDED EXPENSES</label><strong id="fExpenses">₹0</strong><small>Manual expense entries</small></div>
+  <div class="stat"><label>ESTIMATED NET</label><strong id="fNet">₹0</strong><small>Revenue minus expenses</small></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h2>Expense register</h2><span class="muted">Manually recorded costs</span></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>AMOUNT</th><th>ACTION</th></tr></thead><tbody id="expenseRows"></tbody></table></div><p class="note">Estimated net = paid order revenue minus recorded expenses. It is not tax-ready accounting and does not automatically include product cost, shipping or payment gateway charges.</p></div>
 </section>
-
-<div class="footer">OBJECTRA © 2026 · DESIGNED FOR BETTER BUSINESS</div>
+<section class="view" id="backup">
+ <div class="heading"><div><div class="eyebrow">CONTROL CENTRE / 06</div><h1>Backup & settings</h1><div class="muted">Protect and manage your local business data.</div></div></div>
+ <div class="panel"><div class="panelhead"><h2>Data backup</h2></div><p class="muted">Download a JSON backup of orders, products and expenses. Keep it somewhere safe.</p><div class="toolbar"><button class="btn" id="exportBackup">↓ DOWNLOAD BACKUP</button><label class="btn light" for="importFile">↑ RESTORE BACKUP</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+ <div class="panel"><div class="panelhead"><h2>Export orders</h2></div><p class="muted">Download order records as a CSV file that opens in spreadsheet apps.</p><button class="btn light" id="exportCSV">EXPORT ORDERS CSV</button></div>
+ <div class="panel"><div class="panelhead"><h2>Storage information</h2></div><p class="note">This version stores information in this browser on this device using localStorage. It does not sync between devices, does not have admin login, and browser data can be lost if site data is cleared. Export backups regularly. Do not treat this as secure storage for sensitive customer information.</p><button class="btn danger" id="clearData">DELETE ALL LOCAL DATA</button></div>
+</section>
+<div class="footer">OBJECTRA · DESIGN. DETAIL. DISTINCTION.</div>
 </main>
 </div>
 </div>
 
-<div class="modal-bg" id="modal">
-<div class="modal">
-  <h3>Create New Order</h3>
-  <form id="orderForm">
-    <div class="field"><label>Customer name *</label><input id="name" required placeholder="Full name"></div>
-    <div class="field"><label>Phone number</label><input id="phone" type="tel" placeholder="Phone number"></div>
-    <div class="field"><label>Product *</label>
-      <select id="product" required>
-        <option>Custom Clock</option><option>Framed Poster</option>
-        <option>Wall Decor</option><option>Wooden Clock</option><option>Other</option>
-      </select>
-    </div>
-    <div class="field"><label>Order amount (₹) *</label><input id="amount" type="number" min="1" required placeholder="Enter amount"></div>
-    <div class="field"><label>Payment status</label>
-      <select id="payment"><option>Pending</option><option>Paid</option><option>COD</option></select>
-    </div>
-    <div class="field"><label>Order status</label>
-      <select id="status"><option>New</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="secondary" onclick="closeModal()">CANCEL</button>
-      <button type="submit" class="primary">SAVE ORDER</button>
-    </div>
-  </form>
-</div>
-</div>
-
+<div class="modalback" id="modalBack"><div class="modal"><div class="eyebrow" id="modalEyebrow">ORDER MANAGEMENT</div><h2 id="modalTitle">New order</h2><form id="modalForm"><div id="modalFields" class="formgrid"></div><div class="modalactions"><button type="button" class="btn light" id="modalCancel">CANCEL</button><button type="submit" class="btn">SAVE</button></div></form></div></div>
 <script>
-const KEY='objectra_oms_v2';
-let orders=[];
-try{orders=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){orders=[]}
-
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const el=id=>document.getElementById(id);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(orders));
- render();
-}
-function openModal(){el('modal').classList.add('show')}
-function closeModal(){el('modal').classList.remove('show')}
-function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
- el(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
- el('sidebar').classList.remove('open');
- render();
-}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-el('menu').onclick=()=>el('sidebar').classList.toggle('open');
-el('modal').addEventListener('click',e=>{if(e.target===el('modal'))closeModal()});
-
-el('orderForm').addEventListener('submit',e=>{
- e.preventDefault();
- const amount=Number(el('amount').value);
- if(!Number.isFinite(amount)||amount<=0)return;
- orders.unshift({
-  id:'OBJ-'+String(Date.now()).slice(-8),
-  customer:el('name').value.trim(),
-  phone:el('phone').value.trim(),
-  product:el('product').value,
-  amount,
-  payment:el('payment').value,
-  status:el('status').value,
-  date:new Date().toISOString()
- });
- persist();
- e.target.reset();
- closeModal();
- showView('orders');
-});
-
-function badge(s){
- let cls=s==='Paid'?'paid':s==='Pending'?'pending':
- s==='Shipped'?'shipped':s==='Cancelled'?'cancelled':'';
- return `<span class="pill ${cls}">${safe(s)}</span>`;
-}
-function tableRow(o,editable=false){
- return `<tr>
- <td class="order-id">${safe(o.id)}</td>
- <td><div class="customer-name">${safe(o.customer)}</div><div class="customer-phone">${safe(o.phone||'—')}</div></td>
- <td>${safe(o.product)}</td>
- <td><b>${money(o.amount)}</b></td>
- ${editable?`<td>${badge(o.payment)}</td>`:''}
- <td>${editable?
- `<select class="filter" onchange="updateStatus('${o.id}',this.value)">
- ${['New','Processing','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
- </select>`:badge(o.status)}</td>
- ${editable?`<td><button class="action" onclick="removeOrder('${o.id}')">Delete</button></td>`:''}
- </tr>`;
-}
-function updateStatus(id,status){
- const o=orders.find(x=>x.id===id);
- if(o){o.status=status;persist()}
-}
-function removeOrder(id){
- if(confirm('Delete this order?')){
- orders=orders.filter(x=>x.id!==id);persist();
- }
-}
-function render(){
- const active=orders.filter(o=>o.status!=='Cancelled');
- const revenue=orders.filter(o=>o.payment==='Paid'&&o.status!=='Cancelled').reduce((a,o)=>a+o.amount,0);
- const unpaid=orders.filter(o=>o.payment!=='Paid'&&o.status!=='Cancelled').reduce((a,o)=>a+o.amount,0);
- const customers=new Map();
- orders.forEach(o=>{
-  let c=customers.get(o.customer)||{phone:o.phone,count:0,total:0};
-  c.count++;c.total+=o.amount;if(!c.phone)c.phone=o.phone;
-  customers.set(o.customer,c);
- });
- el('total').textContent=orders.length;
- el('revenue').textContent=money(revenue);
- el('pending').textContent=orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)).length;
- el('customersCount').textContent=customers.size;
- el('financeRevenue').textContent=money(revenue);
- el('unpaid').textContent=money(unpaid);
- el('sales').textContent=money(active.reduce((a,o)=>a+o.amount,0));
- el('financeOrders').textContent=orders.length;
-
- el('recent').innerHTML=orders.slice(0,5).map(o=>tableRow(o)).join('')||'<tr><td colspan="5" class="empty">No orders recorded yet.</td></tr>';
-
- const q=(el('search').value||'').toLowerCase();
- const f=el('filter').value;
- const filtered=orders.filter(o=>(f==='All'||o.status===f)&&
-  (o.customer.toLowerCase().includes(q)||o.id.toLowerCase().includes(q)));
- el('allOrders').innerHTML=filtered.map(o=>tableRow(o,true)).join('')||
- '<tr><td colspan="7" class="empty">No matching orders found.</td></tr>';
-
- el('customerTotal').textContent=customers.size+' customers';
- el('customerRows').innerHTML=[...customers.entries()].map(([name,c])=>
- `<tr><td><b>${safe(name)}</b></td><td>${safe(c.phone||'—')}</td><td>${c.count}</td><td>${money(c.total)}</td></tr>`
- ).join('')||'<tr><td colspan="4" class="empty">No customers yet.</td></tr>';
-
- el('activity').innerHTML=orders.slice(0,5).map(o=>
- `<div class="activity-row"><span class="dot"></span><div><strong>${safe(o.customer)}</strong><small>${safe
+(()=> {
+'use strict';
+const KEY='objectra_oms_local_v1';
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db={orders:[],products:[],expenses:[]}, modalMode='', editingId=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')db={orders:Array.isArray(x.orders)?x.orders:[],products:Array.isArray(x.products)?x.products:[],expenses:Array.isArray(x.expenses)?x.expenses:[]};}catch(e){console.warn('Local data could not be read',e)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){alert('Could not save. Export a backup and free browser storage.')}render()}
+function id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
+function show(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sidebar').classList.remove('open');render()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('menu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='new-order')openOrder();if(a==='new-product')openProduct();if(a==='new-expense')openExpense()}));
+function field(label,name,type='text',value='',opts=[],required=false,full=false){let control=type==='select'?`<select name="${name}" ${required?'required':''}>${opts.map(o=>`<option ${o===value?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'min="0" step="0.01"':''}>`;return `<div class="field ${full?'full':''}"><label>${label}</label>${control}</div>`}
+function openModal(title,eyebrow,fields,mode,record){modalMode=mode;editingId=record?.id||null;$('modalTitle').textContent=title;$('modalEyebrow').textContent=eyebrow;$('modalFields').innerHTML=fields;$('modalBack').classList.add('open')}
+function closeModal(){$('modalBack').classList.remove('open');$('modalForm').reset();editingId=null}
+$('modalCancel').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+function openOrder(o){o=o||{};openModal(o.id?'Edit order':'Create new order','ORDER MANAGEMENT',
+field('Customer name *','customer','text',o.customer||[],[],true)+field('Phone number','phone','tel',o.phone||'')+
+field('Delivery address','address','text',o.address||'',[],false,true)+
+field('Product *','product','select',o.product||'Custom Clock',['Custom Clock','Wooden Clock','Framed Poster','Wall Decor','Other'],true)+
+field('Amount (₹) *','amount','number',o.amount??'',[],true)+
+field('Payment','payment','select',o.payment||'Pending',['Pending','Paid','COD'])+
+field('Order status','status','select',o.status||'New',['New','Processing','Shipped','Delivered','Cancelled']), 'order',o)}
+function openProduct(p){p=p||{};openModal(p.id?'Edit product':'Add product','PRODUCT CATALOGUE',
+field('Product name *','name','text',p.name||'',[],true,true)+field('Selling price (₹)','price','number',p.price??0)+field('Unit cost (₹)','cost','number',p.cost??0)+field('Stock quantity','stock','number',p.stock??0), 'product',p)}
+function openExpense(x){x=x||{};openModal('Record expense','FINANCE',
+field('Description *','description','text',x.description||'',[],true,true)+field('Category','category','select',x.category||'Materials',['Materials','Packaging','Shipping','Marketing','Other'])+field('Amount (₹) *','amount','number',x.amount??'',[],true)+field('Date','date','date',x.date||new Date().toISOString().slice(0,10)), 'expense',x)}
+$('modalForm').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(modalMode==='order'){const amount=Number(f.amount);if(!f.customer.trim()||!Number.isFinite(amount)||amount<=0)return alert('Enter a customer name and valid amount.');const old=db.orders.find(x=>x.id===editingId);const item={id:editingId||id('OBJ'),customer:f.customer.trim(),phone:f.phone.trim(),address:f.address.trim(),product:f.product,amount,payment:f.payment,status:f.status,date:old?.date||new Date().toISOString(),updatedAt:new Date().toISOString()};if(old)db.orders=db.orders.map(x=>x.id===editingId?item:x);else db.orders.unshift(item)}
+if(modalMode==='product'){const price=Number(f.price),cost=Number(f.cost),stock=Number(f.stock);if(!f.name.trim()||[price,cost,stock].some(n=>!Number.isFinite(n)||n<0))return alert('Check product details.');const item={id:editingId||id('PRD'),name:f.name.trim(),price,cost,stock};if(editingId)db.products=db.products.map(x=>x.id===editingId?item:x);else db.products.unshift(item)}
+if(modalMode==='expense'){const amount=Number(f.amount);if(!f.description.trim()||!Number.isFinite(amount)||amount<=0)return alert('Enter valid expense details.');const item={id:editingId||id('EXP'),description:f.description.trim(),category:f.category,amount,date:f.date};if(editingId)db.expenses=db.expenses.map(x=>x.id===editingId?item:x);else db.expenses.unshift(item)}
+save();closeModal()});
+function pill(s){return `<span class="pill ${esc(String(s).toLowerCase())}">${esc(s)}</span>`}
+function orderRow(o,actions=false){return `<tr><td><b>${esc(o.id)}</b><div class="subline">${new Date(o.date).toLocaleDateString('en-IN')}</div></td><td><div class="name">${esc(o
